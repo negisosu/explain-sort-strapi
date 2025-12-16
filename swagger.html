@@ -1,0 +1,21 @@
+<!-- swagger.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Strapi OpenAPI</title>
+    <link rel="stylesheet" href="./node_modules/swagger-ui-dist/swagger-ui.css" />
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+
+    <script src="./node_modules/swagger-ui-dist/swagger-ui-bundle.js"></script>
+    <script>
+      SwaggerUIBundle({
+        url: "./specification.json", // ← strapiで生成したjson
+        dom_id: "#swagger-ui",
+      });
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "page_contents",
+  "info": {
+    "singularName": "page-content",
+    "pluralName": "page-contents",
+    "displayName": "Page-contents"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "body1": {
+      "type": "richtext"
+    },
+    "api_endpoint": {
+      "type": "string",
+      "required": false
+    },
+    "postman_response": {
+      "type": "json"
+    },
+    "body2": {
+      "type": "richtext"
+    }
+  }
+}
