@@ -24,8 +24,8 @@
     "postman_response": {
       "type": "json"
     },
-    "body2": {
-      "type": "richtext"
+    "code": {
+      "type": "text"
     }
   }
 }

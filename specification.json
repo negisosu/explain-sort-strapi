@@ -18,13 +18,16 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "The fields to return, this doesn't include populatable fields like relations, components, files, or dynamic zones",
               "readOnly": true,
               "type": "array",
               "items": {
                 "type": "string",
                 "enum": [
                   "title",
+                  "body1",
+                  "api_endpoint",
+                  "postman_response",
+                  "code",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -39,12 +42,15 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Filters to apply to the query",
               "type": "object",
               "propertyNames": {
                 "type": "string",
                 "enum": [
                   "title",
+                  "body1",
+                  "api_endpoint",
+                  "postman_response",
+                  "code",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -70,13 +76,11 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Pagination parameters",
               "allOf": [
                 {
                   "type": "object",
                   "properties": {
                     "withCount": {
-                      "description": "Include total count in response",
                       "type": "boolean"
                     }
                   },
@@ -85,17 +89,14 @@
                 {
                   "anyOf": [
                     {
-                      "description": "Page-based pagination",
                       "type": "object",
                       "properties": {
                         "page": {
-                          "description": "Page number (1-based)",
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
                         },
                         "pageSize": {
-                          "description": "Number of entries per page",
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
@@ -108,17 +109,14 @@
                       "additionalProperties": false
                     },
                     {
-                      "description": "Offset-based pagination",
                       "type": "object",
                       "properties": {
                         "start": {
-                          "description": "Number of entries to skip",
                           "type": "integer",
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
                         "limit": {
-                          "description": "Maximum number of entries to return",
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
@@ -142,12 +140,15 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Sort the result",
               "anyOf": [
                 {
                   "type": "string",
                   "enum": [
                     "title",
+                    "body1",
+                    "api_endpoint",
+                    "postman_response",
+                    "code",
                     "createdAt",
                     "updatedAt",
                     "publishedAt"
@@ -159,6 +160,10 @@
                     "type": "string",
                     "enum": [
                       "title",
+                      "body1",
+                      "api_endpoint",
+                      "postman_response",
+                      "code",
                       "createdAt",
                       "updatedAt",
                       "publishedAt"
@@ -171,6 +176,10 @@
                     "type": "string",
                     "enum": [
                       "title",
+                      "body1",
+                      "api_endpoint",
+                      "postman_response",
+                      "code",
                       "createdAt",
                       "updatedAt",
                       "publishedAt"
@@ -192,6 +201,10 @@
                       "type": "string",
                       "enum": [
                         "title",
+                        "body1",
+                        "api_endpoint",
+                        "postman_response",
+                        "code",
                         "createdAt",
                         "updatedAt",
                         "publishedAt"
@@ -218,40 +231,22 @@
               "$schema": "https://json-schema.org/draft/2020-12/schema",
               "anyOf": [
                 {
-                  "description": "Populate all the first level relations, components, files, and dynamic zones for the entry",
                   "readOnly": true,
                   "type": "string",
                   "const": "*"
                 },
                 {
-                  "description": "Populate a single relation, component, file, or dynamic zone",
                   "readOnly": true,
                   "type": "string",
                   "enum": []
                 },
                 {
-                  "description": "Populate a selection of multiple relations, components, files, or dynamic zones",
                   "type": "array",
                   "items": {
                     "type": "string",
                     "enum": []
                   }
                 }
-              ]
-            },
-            "x-strapi-serialize": "querystring"
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Fetch documents based on their status. Default to \"published\" if not specified.",
-              "type": "string",
-              "enum": [
-                "draft",
-                "published"
               ]
             },
             "x-strapi-serialize": "querystring"
@@ -272,7 +267,6 @@
                         "type": "object",
                         "properties": {
                           "documentId": {
-                            "description": "The document ID, represented by a UUID",
                             "type": "string",
                             "format": "uuid",
                             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
@@ -281,20 +275,26 @@
                             "type": "number"
                           },
                           "title": {
-                            "description": "A string field",
+                            "type": "string"
+                          },
+                          "body1": {
+                            "type": "string"
+                          },
+                          "api_endpoint": {
+                            "type": "string"
+                          },
+                          "postman_response": {},
+                          "code": {
                             "type": "string"
                           },
                           "createdAt": {
-                            "description": "A datetime field",
                             "type": "string"
                           },
                           "updatedAt": {
-                            "description": "A datetime field",
                             "type": "string"
                           },
                           "publishedAt": {
-                            "description": "A datetime field",
-                            "default": "2025-12-16T02:32:44.387Z",
+                            "default": "2025-12-18T02:03:59.462Z",
                             "type": "string"
                           }
                         },
@@ -344,13 +344,16 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "The fields to return, this doesn't include populatable fields like relations, components, files, or dynamic zones",
               "readOnly": true,
               "type": "array",
               "items": {
                 "type": "string",
                 "enum": [
                   "title",
+                  "body1",
+                  "api_endpoint",
+                  "postman_response",
+                  "code",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -367,40 +370,22 @@
               "$schema": "https://json-schema.org/draft/2020-12/schema",
               "anyOf": [
                 {
-                  "description": "Populate all the first level relations, components, files, and dynamic zones for the entry",
                   "readOnly": true,
                   "type": "string",
                   "const": "*"
                 },
                 {
-                  "description": "Populate a single relation, component, file, or dynamic zone",
                   "readOnly": true,
                   "type": "string",
                   "enum": []
                 },
                 {
-                  "description": "Populate a selection of multiple relations, components, files, or dynamic zones",
                   "type": "array",
                   "items": {
                     "type": "string",
                     "enum": []
                   }
                 }
-              ]
-            },
-            "x-strapi-serialize": "querystring"
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Fetch documents based on their status. Default to \"published\" if not specified.",
-              "type": "string",
-              "enum": [
-                "draft",
-                "published"
               ]
             },
             "x-strapi-serialize": "querystring"
@@ -419,7 +404,6 @@
                       "type": "object",
                       "properties": {
                         "documentId": {
-                          "description": "The document ID, represented by a UUID",
                           "type": "string",
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
@@ -428,20 +412,26 @@
                           "type": "number"
                         },
                         "title": {
-                          "description": "A string field",
+                          "type": "string"
+                        },
+                        "body1": {
+                          "type": "string"
+                        },
+                        "api_endpoint": {
+                          "type": "string"
+                        },
+                        "postman_response": {},
+                        "code": {
                           "type": "string"
                         },
                         "createdAt": {
-                          "description": "A datetime field",
                           "type": "string"
                         },
                         "updatedAt": {
-                          "description": "A datetime field",
                           "type": "string"
                         },
                         "publishedAt": {
-                          "description": "A datetime field",
-                          "default": "2025-12-16T02:32:44.392Z",
+                          "default": "2025-12-18T02:03:59.470Z",
                           "type": "string"
                         }
                       },
@@ -491,12 +481,20 @@
                     "type": "object",
                     "properties": {
                       "title": {
-                        "description": "A string field",
+                        "type": "string"
+                      },
+                      "body1": {
+                        "type": "string"
+                      },
+                      "api_endpoint": {
+                        "type": "string"
+                      },
+                      "postman_response": {},
+                      "code": {
                         "type": "string"
                       },
                       "publishedAt": {
-                        "description": "A datetime field",
-                        "default": "2025-12-16T02:32:44.633Z",
+                        "default": "2025-12-18T02:04:07.600Z",
                         "type": "string"
                       }
                     },
@@ -526,7 +524,6 @@
             "required": true,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "The document ID, represented by a UUID",
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
@@ -538,13 +535,16 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "The fields to return, this doesn't include populatable fields like relations, components, files, or dynamic zones",
               "readOnly": true,
               "type": "array",
               "items": {
                 "type": "string",
                 "enum": [
                   "title",
+                  "body1",
+                  "api_endpoint",
+                  "postman_response",
+                  "code",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -561,19 +561,16 @@
               "$schema": "https://json-schema.org/draft/2020-12/schema",
               "anyOf": [
                 {
-                  "description": "Populate all the first level relations, components, files, and dynamic zones for the entry",
                   "readOnly": true,
                   "type": "string",
                   "const": "*"
                 },
                 {
-                  "description": "Populate a single relation, component, file, or dynamic zone",
                   "readOnly": true,
                   "type": "string",
                   "enum": []
                 },
                 {
-                  "description": "Populate a selection of multiple relations, components, files, or dynamic zones",
                   "type": "array",
                   "items": {
                     "type": "string",
@@ -590,12 +587,15 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Filters to apply to the query",
               "type": "object",
               "propertyNames": {
                 "type": "string",
                 "enum": [
                   "title",
+                  "body1",
+                  "api_endpoint",
+                  "postman_response",
+                  "code",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -611,12 +611,15 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Sort the result",
               "anyOf": [
                 {
                   "type": "string",
                   "enum": [
                     "title",
+                    "body1",
+                    "api_endpoint",
+                    "postman_response",
+                    "code",
                     "createdAt",
                     "updatedAt",
                     "publishedAt"
@@ -628,6 +631,10 @@
                     "type": "string",
                     "enum": [
                       "title",
+                      "body1",
+                      "api_endpoint",
+                      "postman_response",
+                      "code",
                       "createdAt",
                       "updatedAt",
                       "publishedAt"
@@ -640,6 +647,10 @@
                     "type": "string",
                     "enum": [
                       "title",
+                      "body1",
+                      "api_endpoint",
+                      "postman_response",
+                      "code",
                       "createdAt",
                       "updatedAt",
                       "publishedAt"
@@ -661,6 +672,10 @@
                       "type": "string",
                       "enum": [
                         "title",
+                        "body1",
+                        "api_endpoint",
+                        "postman_response",
+                        "code",
                         "createdAt",
                         "updatedAt",
                         "publishedAt"
@@ -675,21 +690,6 @@
                     }
                   }
                 }
-              ]
-            },
-            "x-strapi-serialize": "querystring"
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Fetch documents based on their status. Default to \"published\" if not specified.",
-              "type": "string",
-              "enum": [
-                "draft",
-                "published"
               ]
             },
             "x-strapi-serialize": "querystring"
@@ -708,7 +708,6 @@
                       "type": "object",
                       "properties": {
                         "documentId": {
-                          "description": "The document ID, represented by a UUID",
                           "type": "string",
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
@@ -717,20 +716,26 @@
                           "type": "number"
                         },
                         "title": {
-                          "description": "A string field",
+                          "type": "string"
+                        },
+                        "body1": {
+                          "type": "string"
+                        },
+                        "api_endpoint": {
+                          "type": "string"
+                        },
+                        "postman_response": {},
+                        "code": {
                           "type": "string"
                         },
                         "createdAt": {
-                          "description": "A datetime field",
                           "type": "string"
                         },
                         "updatedAt": {
-                          "description": "A datetime field",
                           "type": "string"
                         },
                         "publishedAt": {
-                          "description": "A datetime field",
-                          "default": "2025-12-16T02:32:44.390Z",
+                          "default": "2025-12-18T02:03:59.465Z",
                           "type": "string"
                         }
                       },
@@ -779,7 +784,6 @@
             "required": true,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "The document ID, represented by a UUID",
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
@@ -791,13 +795,16 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "The fields to return, this doesn't include populatable fields like relations, components, files, or dynamic zones",
               "readOnly": true,
               "type": "array",
               "items": {
                 "type": "string",
                 "enum": [
                   "title",
+                  "body1",
+                  "api_endpoint",
+                  "postman_response",
+                  "code",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -814,40 +821,22 @@
               "$schema": "https://json-schema.org/draft/2020-12/schema",
               "anyOf": [
                 {
-                  "description": "Populate all the first level relations, components, files, and dynamic zones for the entry",
                   "readOnly": true,
                   "type": "string",
                   "const": "*"
                 },
                 {
-                  "description": "Populate a single relation, component, file, or dynamic zone",
                   "readOnly": true,
                   "type": "string",
                   "enum": []
                 },
                 {
-                  "description": "Populate a selection of multiple relations, components, files, or dynamic zones",
                   "type": "array",
                   "items": {
                     "type": "string",
                     "enum": []
                   }
                 }
-              ]
-            },
-            "x-strapi-serialize": "querystring"
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Fetch documents based on their status. Default to \"published\" if not specified.",
-              "type": "string",
-              "enum": [
-                "draft",
-                "published"
               ]
             },
             "x-strapi-serialize": "querystring"
@@ -866,7 +855,6 @@
                       "type": "object",
                       "properties": {
                         "documentId": {
-                          "description": "The document ID, represented by a UUID",
                           "type": "string",
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
@@ -875,20 +863,26 @@
                           "type": "number"
                         },
                         "title": {
-                          "description": "A string field",
+                          "type": "string"
+                        },
+                        "body1": {
+                          "type": "string"
+                        },
+                        "api_endpoint": {
+                          "type": "string"
+                        },
+                        "postman_response": {},
+                        "code": {
                           "type": "string"
                         },
                         "createdAt": {
-                          "description": "A datetime field",
                           "type": "string"
                         },
                         "updatedAt": {
-                          "description": "A datetime field",
                           "type": "string"
                         },
                         "publishedAt": {
-                          "description": "A datetime field",
-                          "default": "2025-12-16T02:32:44.394Z",
+                          "default": "2025-12-18T02:03:59.474Z",
                           "type": "string"
                         }
                       },
@@ -938,12 +932,20 @@
                     "type": "object",
                     "properties": {
                       "title": {
-                        "description": "A string field",
+                        "type": "string"
+                      },
+                      "body1": {
+                        "type": "string"
+                      },
+                      "api_endpoint": {
+                        "type": "string"
+                      },
+                      "postman_response": {},
+                      "code": {
                         "type": "string"
                       },
                       "publishedAt": {
-                        "description": "A datetime field",
-                        "default": "2025-12-16T02:32:44.393Z",
+                        "default": "2025-12-18T02:03:59.472Z",
                         "type": "string"
                       }
                     },
@@ -968,7 +970,6 @@
             "required": true,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "The document ID, represented by a UUID",
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
@@ -980,13 +981,16 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "The fields to return, this doesn't include populatable fields like relations, components, files, or dynamic zones",
               "readOnly": true,
               "type": "array",
               "items": {
                 "type": "string",
                 "enum": [
                   "title",
+                  "body1",
+                  "api_endpoint",
+                  "postman_response",
+                  "code",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
@@ -1003,19 +1007,16 @@
               "$schema": "https://json-schema.org/draft/2020-12/schema",
               "anyOf": [
                 {
-                  "description": "Populate all the first level relations, components, files, and dynamic zones for the entry",
                   "readOnly": true,
                   "type": "string",
                   "const": "*"
                 },
                 {
-                  "description": "Populate a single relation, component, file, or dynamic zone",
                   "readOnly": true,
                   "type": "string",
                   "enum": []
                 },
                 {
-                  "description": "Populate a selection of multiple relations, components, files, or dynamic zones",
                   "type": "array",
                   "items": {
                     "type": "string",
@@ -1032,33 +1033,21 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Filters to apply to the query",
               "type": "object",
               "propertyNames": {
                 "type": "string",
                 "enum": [
                   "title",
+                  "body1",
+                  "api_endpoint",
+                  "postman_response",
+                  "code",
                   "createdAt",
                   "updatedAt",
                   "publishedAt"
                 ]
               },
               "additionalProperties": {}
-            },
-            "x-strapi-serialize": "querystring"
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Fetch documents based on their status. Default to \"published\" if not specified.",
-              "type": "string",
-              "enum": [
-                "draft",
-                "published"
-              ]
             },
             "x-strapi-serialize": "querystring"
           }
@@ -1076,7 +1065,6 @@
                       "type": "object",
                       "properties": {
                         "documentId": {
-                          "description": "The document ID, represented by a UUID",
                           "type": "string",
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
@@ -1085,20 +1073,26 @@
                           "type": "number"
                         },
                         "title": {
-                          "description": "A string field",
+                          "type": "string"
+                        },
+                        "body1": {
+                          "type": "string"
+                        },
+                        "api_endpoint": {
+                          "type": "string"
+                        },
+                        "postman_response": {},
+                        "code": {
                           "type": "string"
                         },
                         "createdAt": {
-                          "description": "A datetime field",
                           "type": "string"
                         },
                         "updatedAt": {
-                          "description": "A datetime field",
                           "type": "string"
                         },
                         "publishedAt": {
-                          "description": "A datetime field",
-                          "default": "2025-12-16T02:32:44.395Z",
+                          "default": "2025-12-18T02:03:59.477Z",
                           "type": "string"
                         }
                       },
@@ -3160,7 +3154,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Select specific fields to return in the response",
               "anyOf": [
                 {
                   "type": "string"
@@ -3181,7 +3174,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Specify which relations to populate in the response",
               "anyOf": [
                 {
                   "type": "string",
@@ -3213,7 +3205,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Sort the results by specified fields",
               "anyOf": [
                 {
                   "type": "string"
@@ -3263,13 +3254,11 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Pagination parameters",
               "allOf": [
                 {
                   "type": "object",
                   "properties": {
                     "withCount": {
-                      "description": "Include total count in response",
                       "type": "boolean"
                     }
                   },
@@ -3278,17 +3267,14 @@
                 {
                   "anyOf": [
                     {
-                      "description": "Page-based pagination",
                       "type": "object",
                       "properties": {
                         "page": {
-                          "description": "Page number (1-based)",
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
                         },
                         "pageSize": {
-                          "description": "Number of entries per page",
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
@@ -3301,17 +3287,14 @@
                       "additionalProperties": false
                     },
                     {
-                      "description": "Offset-based pagination",
                       "type": "object",
                       "properties": {
                         "start": {
-                          "description": "Number of entries to skip",
                           "type": "integer",
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
                         "limit": {
-                          "description": "Maximum number of entries to return",
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
@@ -3335,7 +3318,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Apply filters to the query",
               "type": "object",
               "propertyNames": {
                 "type": "string"
@@ -3528,7 +3510,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Select specific fields to return in the response",
               "anyOf": [
                 {
                   "type": "string"
@@ -3549,7 +3530,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Specify which relations to populate in the response",
               "anyOf": [
                 {
                   "type": "string",
@@ -5193,7 +5173,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Apply filters to the query",
               "type": "object",
               "propertyNames": {
                 "type": "string"
@@ -5246,7 +5225,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Select specific fields to return in the response",
               "anyOf": [
                 {
                   "type": "string"
@@ -5267,7 +5245,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Specify which relations to populate in the response",
               "anyOf": [
                 {
                   "type": "string",
@@ -5299,7 +5276,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Sort the results by specified fields",
               "anyOf": [
                 {
                   "type": "string"
@@ -5349,13 +5325,11 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Pagination parameters",
               "allOf": [
                 {
                   "type": "object",
                   "properties": {
                     "withCount": {
-                      "description": "Include total count in response",
                       "type": "boolean"
                     }
                   },
@@ -5364,17 +5338,14 @@
                 {
                   "anyOf": [
                     {
-                      "description": "Page-based pagination",
                       "type": "object",
                       "properties": {
                         "page": {
-                          "description": "Page number (1-based)",
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
                         },
                         "pageSize": {
-                          "description": "Number of entries per page",
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
@@ -5387,17 +5358,14 @@
                       "additionalProperties": false
                     },
                     {
-                      "description": "Offset-based pagination",
                       "type": "object",
                       "properties": {
                         "start": {
-                          "description": "Number of entries to skip",
                           "type": "integer",
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
                         "limit": {
-                          "description": "Maximum number of entries to return",
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
@@ -5421,7 +5389,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Apply filters to the query",
               "type": "object",
               "propertyNames": {
                 "type": "string"
@@ -5726,7 +5693,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Select specific fields to return in the response",
               "anyOf": [
                 {
                   "type": "string"
@@ -5747,7 +5713,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Specify which relations to populate in the response",
               "anyOf": [
                 {
                   "type": "string",
@@ -5917,7 +5882,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Select specific fields to return in the response",
               "anyOf": [
                 {
                   "type": "string"
@@ -5938,7 +5902,6 @@
             "required": false,
             "schema": {
               "$schema": "https://json-schema.org/draft/2020-12/schema",
-              "description": "Specify which relations to populate in the response",
               "anyOf": [
                 {
                   "type": "string",

@@ -480,7 +480,7 @@ export interface ApiPageContentPageContent extends Struct.CollectionTypeSchema {
   attributes: {
     api_endpoint: Schema.Attribute.String;
     body1: Schema.Attribute.RichText;
-    body2: Schema.Attribute.RichText;
+    code: Schema.Attribute.Text;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
